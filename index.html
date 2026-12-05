@@ -590,15 +590,15 @@ const getFlavor=k=>tex[k]||(tex[k]=Promise.all([load(`label-${k}.jpg`),load(`lab
 const apply=k=>getFlavor(k).then(({m,r})=>{lab.map=m;lab.roughnessMap=r;lab.metalnessMap=r;lab.needsUpdate=true;current=k;rim.color.setHex(RIM[k]);});
 apply('sugarfree').then(()=>{can.visible=true;canvas.classList.add('on');['classic','watermelon'].forEach(getFlavor);}).catch(()=>{});
 
-let mx=0,my=0,smx=0,smy=0,spin=0,drag=false,lx=0;
+let mx=0,my=0,smx=0,smy=0,spin=0,vel=0,drag=false,lx=0,rp=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
 const dz=$('#drag');
-dz.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;dz.setPointerCapture(e.pointerId);});
-dz.addEventListener('pointermove',e=>{if(!drag)return;spin+=(e.clientX-lx)*.011;lx=e.clientX;});
+dz.addEventListener('pointerdown',e=>{drag=true;vel=0;lx=e.clientX;dz.setPointerCapture(e.pointerId);});
+dz.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-lx)*.011;spin+=d;vel=lerp(vel,d,.5);lx=e.clientX;});
 ['pointerup','pointercancel'].forEach(t=>dz.addEventListener(t,()=>drag=false));
 
 const hero=$('.hero'),show=$('.showcase'),rev=$('#reveal'),gw=$('#gw'),deg=$('#deg'),dial=$('#dialbar'),ghost=$('#ghost'),aura=$('#aura');
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 const clock=new T.Clock();
@@ -611,14 +611,14 @@ const clock=new T.Clock();
  if(!heroVis&&!revVis)return;
  const visH=2*cam.position.z*Math.tan(T.MathUtils.degToRad(14)),visW=visH*cam.aspect;
  let extra=0;
- if(swapT<1){swapT=Math.min(1,swapT+dt/1.1);extra=ease(swapT)*Math.PI*2;if(pending&&swapT>.45){const k=pending;pending=null;apply(k);}}
- if(!drag)spin=lerp(spin,Math.round(spin/(Math.PI*2))*Math.PI*2,dt*1.6);
+ if(swapT<1){swapT=Math.min(1,swapT+dt/1.7);extra=ease(swapT)*Math.PI*2;if(pending&&swapT>.5){const k=pending;pending=null;apply(k);}}
+ if(!drag){if(Math.abs(vel)>.0015){spin+=vel;vel*=Math.pow(.05,dt);}else{vel=0;const tgt=Math.round(spin/(Math.PI*2))*Math.PI*2;spin+=(tgt-spin)*(1-Math.exp(-dt*2.2));}}
  smx=lerp(smx,mx,dt*2.5);smy=lerp(smy,my,dt*2.5);
  let x,y,sc,ry,rz;
  if(revVis&&!heroVis){
-  const p=clamp(-rr.top/(rr.height-Hh));
-  x=0;y=(p-.5)*-.6;sc=cam.aspect<.85?.78:1.08;ry=.15+p*Math.PI*2+smx*.3;rz=.05;
-  gw.style.transform=`translateX(${(.5-p)*30}%)`;deg.textContent=Math.round(p*360)+'°';dial.style.setProperty('--p',p.toFixed(3));
+  const raw=clamp(-rr.top/(rr.height-Hh));rp+=(raw-rp)*(1-Math.exp(-dt*(reduce?60:4.5)));const p=rp,pe=ease(p);
+  x=0;y=(p-.5)*-.6;sc=cam.aspect<.85?.78:1.08;ry=.15+pe*Math.PI*2+smx*.3;rz=.05;
+  gw.style.transform=`translateX(${(.5-p)*30}%)`;deg.textContent=Math.round(pe*360)+'°';dial.style.setProperty('--p',pe.toFixed(3));
   aura.style.setProperty('--ax','50%');
  }else{
   const b=show.getBoundingClientRect(),cx=(b.left+b.width/2)/innerWidth-.5,cy=(b.top+b.height*.46)/Hh-.5;
