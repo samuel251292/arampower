@@ -6,20 +6,20 @@
 <title>ARAM POWER Prestige</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet luxury, a maison rather than a sports brand: black, champagne gold, air.
    IDEA a jeweller's vitrine: the real can turns under warm light, the whole room takes the colour of the chosen flavor.
    PICTURE WebGL can wrapped in the real labels, centred over a huge engraved ARAM wordmark; gold dust drifts.
    COLOUR near-black #09090b, ivory ink, champagne gold; the accent shifts per flavor (gold, black-gold, watermelon red).
-   TYPE Bodoni Moda (fashion-house display) over Manrope.
+   TYPE Archivo Expanded, the clean wide grotesk of the can lettering, over Manrope.
    LAYOUT laptop: headline left, can centre, flavor card right; phone: headline, can, flavor card, then sections stack. */
 :root{color-scheme:dark;--bg:#09090b;--bg2:#0f0f12;--card:#141417;--ink:#f3eee5;--soft:#c3bcb0;--mute:#8f897f;--gold:#d6b26a;--acc:#d6b26a;--glow:rgba(214,178,106,.24);--line:rgba(214,178,106,.18);--hair:rgba(255,255,255,.07);--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-stretch:125%;margin:0;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
 a{color:inherit}
 img{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
@@ -32,7 +32,7 @@ img{max-width:100%}
 :focus-visible{outline:1px solid var(--acc);outline-offset:4px}
 .solid{position:relative;z-index:3;background:var(--bg)}
 .sec{padding:clamp(84px,11vw,150px) 0}
-.h2{font-size:clamp(38px,5vw,66px)}
+.h2{font-size:clamp(32px,4.2vw,56px)}
 .lead{color:var(--soft);max-width:36em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -56,17 +56,17 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;place-items:center}
 .drawer{position:fixed;inset:0;z-index:35;background:rgba(9,9,11,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:90px max(8vw,24px) 40px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .drawer.open{opacity:1;visibility:visible}
-.drawer a{font:400 clamp(34px,9vw,52px)/1.25 "Bodoni Moda",serif;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--hair)}
+.drawer a{font:600 expanded clamp(30px,8vw,46px)/1.3 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--hair)}
 .drawer .x{position:absolute;top:16px;right:max(5vw,18px)}
 @media(max-width:900px){.links,.navcta{display:none}.burger{display:grid}}
 
 /* hero */
 .hero{position:relative;min-height:max(700px,calc(100svh - 76px));display:grid;align-items:center;padding:20px 0 70px}
 .ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;z-index:0}
-.ghost span{font:italic 400 clamp(150px,30vw,460px)/1 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px rgba(214,178,106,.13);white-space:nowrap;letter-spacing:-.02em;user-select:none}
+.ghost span{font:800 expanded clamp(130px,26vw,400px)/1 Archivo,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(214,178,106,.13);white-space:nowrap;letter-spacing:-.02em;user-select:none}
 .hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.8fr);gap:32px;align-items:center;width:100%}
-.hero h1{font-size:clamp(46px,5.4vw,84px)}
-.hero h1 i{display:block;color:var(--acc);transition:color .8s}
+.hero h1{font-size:clamp(40px,4.6vw,72px)}
+.hero h1 i{display:block;font-style:normal;font-weight:300;color:var(--acc);transition:color .8s}
 .hero .lead{margin:26px 0 36px;font-size:17px;max-width:27em}
 .hcta{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}
 .play{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;font-weight:600;letter-spacing:.06em;text-decoration:none;color:var(--soft)}
@@ -78,11 +78,11 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .dhint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;display:flex;gap:8px;align-items:center}
 .fcard{border:1px solid var(--line);border-radius:22px;padding:26px 24px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .fcard .num{font-size:12px;color:var(--mute)}
-.fcard h3{font-size:34px;margin:6px 0 4px}
+.fcard h3{font-size:28px;margin:6px 0 4px}
 .fcard .sub{font-size:13px;font-weight:600;color:var(--acc);transition:color .8s}
 .fcard p{font-size:14px;color:var(--soft);margin:14px 0 18px;min-height:4.7em}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--hair);padding-top:16px}
-.facts b{display:block;font:400 22px "Bodoni Moda",serif;white-space:nowrap}
+.facts b{display:block;font:600 expanded 20px Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .facts span{font-size:11px;color:var(--mute);line-height:1.3;display:block}
 .picker{display:flex;gap:10px;margin-top:20px}
 .picker button{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);background:var(--sw);cursor:pointer;position:relative;transition:transform .3s var(--ease)}
@@ -95,7 +95,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 /* ticker */
 .tick{position:relative;z-index:3;border-block:1px solid var(--hair);background:var(--bg2);overflow:hidden;padding:20px 0}
 .track{display:flex;gap:56px;width:max-content;animation:tk 42s linear infinite}
-.track span{font:italic 400 26px "Bodoni Moda",serif;color:var(--soft);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.track span{font:600 expanded 17px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);white-space:nowrap;display:flex;align-items:center;gap:56px}
 .track span::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--acc)}
 @keyframes tk{to{transform:translateX(-50%)}}
 
@@ -103,7 +103,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));border-bottom:1px solid var(--hair)}
 .sgrid div{padding:44px 24px;text-align:center;border-left:1px solid var(--hair)}
 .sgrid div:first-child{border-left:0}
-.sgrid b{display:block;font:400 clamp(40px,4.4vw,58px)/1 "Bodoni Moda",serif;color:var(--acc);white-space:nowrap;transition:color .8s}
+.sgrid b{display:block;font:600 expanded clamp(36px,4vw,52px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--acc);white-space:nowrap;transition:color .8s}
 .sgrid b small{font:300 18px Manrope,sans-serif;margin-left:4px;color:var(--soft)}
 .sgrid span{display:block;margin-top:12px;font-size:13px;color:var(--soft)}
 
@@ -143,10 +143,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .rgrid p{color:var(--soft);margin:22px 0 0;max-width:24em}
 .spec{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}
 .spec li{border-top:1px solid var(--line);padding-top:14px}
-.spec b{display:block;font:400 28px "Bodoni Moda",serif;color:var(--acc);transition:color .8s}
+.spec b{display:block;font:600 expanded 24px Archivo,sans-serif;letter-spacing:-.02em;color:var(--acc);transition:color .8s}
 .spec span{font-size:13px;color:var(--soft)}
 .rg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.rg span{font:italic 400 clamp(140px,26vw,400px)/1 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px rgba(214,178,106,.12);white-space:nowrap}
+.rg span{font:800 expanded clamp(110px,20vw,320px)/1 Archivo,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(214,178,106,.12);white-space:nowrap}
 .dial{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .dial i{display:block;width:160px;height:1px;background:var(--hair);position:relative}
 .dial i::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--p,0))}
@@ -165,7 +165,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
 .card:hover img{transform:scale(1.05)}
 .card .meta{padding:0 8px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.card h3{font-size:26px}
+.card h3{font-size:21px}
 .card .tag{font-size:12px;color:var(--mute);white-space:nowrap}
 .card p{margin:0;padding:0 8px;font-size:14px;color:var(--soft)}
 .card button{margin:auto 8px 0;min-height:46px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
@@ -176,7 +176,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-h
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px;margin-top:56px}
 .mom{border-top:1px solid var(--line);padding-top:24px}
 .mom svg{color:var(--acc);transition:color .8s}
-.mom h3{font-size:28px;margin:18px 0 10px}
+.mom h3{font-size:22px;margin:18px 0 10px}
 .mom p{margin:0;color:var(--soft);font-size:15px}
 
 /* film */
@@ -225,7 +225,7 @@ form.kf{border:1px solid var(--hair);border-radius:24px;padding:clamp(22px,3.5vw
 
 footer{position:relative;z-index:3;background:#060607;border-top:1px solid var(--hair);padding:70px 0 40px}
 .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:36px}
-.fbig{font:italic 400 clamp(48px,8vw,110px)/1 "Bodoni Moda",serif;color:var(--acc);margin-bottom:46px;transition:color .8s}
+.fbig{font:800 expanded clamp(40px,9vw,120px)/1 Archivo,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:var(--acc);margin-bottom:46px;transition:color .8s}
 footer h4{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--ink)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 footer ul a{font-size:14px;color:var(--soft);text-decoration:none;display:inline-block;padding:4px 0}
